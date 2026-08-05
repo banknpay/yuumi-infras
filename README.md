@@ -42,6 +42,19 @@ cd yuumi/yuumi-migrations
 
 Keycloak needs the `keycloak` database from `init-dbs.sh`.
 
+### Keycloak realm (`yuumi`)
+
+After Keycloak is up, create the local `yuumi` realm (includes public client `yuumi-admin` and test user `merchant` / `merchant`):
+
+```powershell
+cd yuumi/yuumi-infras/keycloak
+powershell -ExecutionPolicy Bypass -File .\setup-yuumi-realm.ps1
+```
+
+Or from Git Bash / WSL with the same JSON file and curl against the Admin API.
+
+Keycloak admin console: http://localhost:8180 (admin / admin). Realm issuer: http://localhost:8180/realms/yuumi
+
 ## Observability wiring
 
 Spring services with `yuumi-commons`:
